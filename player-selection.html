@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Choose Your Player</title>
+<style>
+body, html {
+    margin:0; padding:0; height:100%; width:100%;
+    display:flex; justify-content:center; align-items:center;
+    background:#111; color:#fff; font-family:Arial, sans-serif;
+}
+#select-container { text-align:center; }
+button {
+    padding:15px 30px; margin:10px; font-size:18px;
+    cursor:pointer; border:none; border-radius:8px;
+    background-color:#222; color:#fff; transition:0.2s;
+}
+button:hover { background-color:#555; }
+</style>
+</head>
+<body>
+<div id="select-container">
+    <h2>Which player do you want?</h2>
+    <button data-player="Steve">Steve</button>
+    <button data-player="Will">Will</button>
+    <button data-player="Dustin">Dustin</button>
+    <button data-player="Mike">Mike</button>
+    <button data-player="Eleven">Eleven</button>
+</div>
+
+<script>
+const playerStats = {
+    'Steve': {damage:8, totalHP:50},
+    'Will': {damage:4, totalHP:40},
+    'Dustin': {damage:6, totalHP:40},
+    'Mike': {damage:5, totalHP:40},
+    'Eleven': {damage:6, totalHP:60}
+};
+
+document.querySelectorAll('#select-container button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        const selected = btn.dataset.player;
+        localStorage.setItem('selectedPlayer', selected);
+        localStorage.setItem('playerDamage', playerStats[selected].damage);
+        localStorage.setItem('playerHP', playerStats[selected].totalHP);
+        window.location.href = 'player.html';
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Player Screen</title>
+<style>
+body, html { margin:0; padding:0; height:100%; width:100%; overflow:hidden; display:flex; background:#000; font-family:Arial,sans-serif; color:#fff; }
+#player-info { position:absolute; top:10px; left:10px; color:#0f0; font-size:16px; }
+#map-container { position:relative; width:50%; height:100%; background:url('assets/hawkins_map.png') no-repeat left center; background-size:100% 100%; border-right:2px solid #fff; }
+.token { position:absolute; width:50px; height:50px; cursor:default; transition:0.2s; }
+.token.hidden { display:none; }
+#dice-area { position:absolute; top:10px; right:10px; width:100px; height:100px; display:flex; flex-direction:column; align-items:center; }
+#roll-dice { width:80px; height:40px; font-size:16px; border-radius:6px; }
+#dice-result { margin-top:5px; font-size:16px; color:#ff0; }
+</style>
+</head>
+<body>
+
+<div id="player-info">
+    <p id="player-name"></p>
+    <p id="player-hp"></p>
+    <p id="player-damage"></p>
+</div>
+
+<div id="map-container">
+    <img src="assets/token1.png" class="token" id="token1" style="top:50px; left:100px;">
+    <img src="assets/token2.png" class="token" id="token2" style="top:200px; left:300px;">
+    <img src="assets/vecna.png" class="token hidden" id="vecna" style="top:150px; left:400px;">
+    <img src="assets/mindflayer.png" class="token hidden" id="mindflayer" style="top:300px; left:500px;">
+    <img src="assets/demodog.png" class="token hidden" id="demodog" style="top:400px; left:200px;">
+    <img src="assets/demoorgan.png" class="token hidden" id="demoorgan" style="top:250px; left:600px;">
+    <img src="assets/gate.png" class="token hidden" id="gate" style="top:100px; left:700px;">
+
+    <div id="dice-area">
+        <button id="roll-dice">Roll d6</button>
+        <p id="dice-result">Result: -</p>
+    </div>
+</div>
+
+<script>
+// Selected player info
+const playerName = localStorage.getItem('selectedPlayer');
+const playerHP = localStorage.getItem('playerHP');
+const playerDamage = localStorage.getItem('playerDamage');
+
+document.getElementById('player-name').textContent = `Player: ${playerName}`;
+document.getElementById('player-hp').textContent = `Total HP: ${playerHP}`;
+document.getElementById('player-damage').textContent = `Damage: ${playerDamage}`;
+
+// Player dice roll logic (one-time per turn)
+const VISIBILITY_DISTANCE = 100;
+const playerTokens = [document.getElementById('token1'), document.getElementById('token2')];
+const monsters = [
+    document.getElementById('vecna'),
+    document.getElementById('mindflayer'),
+    document.getElementById('demodog'),
+    document.getElementById('demoorgan'),
+    document.getElementById('gate')
+];
+
+let playerPos = {x:100, y:50};
+let turnTaken = false;
+
+const rollButton = document.getElementById('roll-dice');
+const resultDisplay = document.getElementById('dice-result');
+
+rollButton.addEventListener('click', () => {
+    if(turnTaken) return;
+    const roll = Math.floor(Math.random()*6)+1;
+    resultDisplay.textContent = `Result: ${roll}`;
+    console.log(`Player rolled: ${roll}`);
+
+    playerPos.x += roll*30;
+    playerPos.y += roll*10;
+    playerTokens[0].style.left = playerPos.x+'px';
+    playerTokens[0].style.top = playerPos.y+'px';
+
+    monsters.forEach(monster=>{
+        const dx = parseInt(monster.style.left)-playerPos.x;
+        const dy = parseInt(monster.style.top)-playerPos.y;
+        const distance = Math.sqrt(dx*dx + dy*dy);
+        if(distance<=VISIBILITY_DISTANCE) monster.classList.remove('hidden');
+    });
+    turnTaken = true;
+});
+</script>
+</body>
+</html>

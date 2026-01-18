@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Start Screen</title>
+<style>
+body, html {
+    margin:0; padding:0; height:100%; width:100%;
+    display:flex; justify-content:center; align-items:center;
+    background:#111; color:#fff; font-family:Arial, sans-serif;
+}
+#start-screen { text-align:center; }
+button {
+    padding:15px 30px; margin:20px; font-size:20px;
+    cursor:pointer; border:none; border-radius:8px;
+    background-color:#222; color:#fff; transition:0.2s;
+}
+button:hover { background-color:#555; }
+</style>
+</head>
+<body>
+<div id="start-screen">
+    <h1>Start Your Game</h1>
+    <button id="join-player">Join as a Player</button>
+    <button id="be-dm">Be as a DM</button>
+</div>
+
+<script>
+document.getElementById('join-player').addEventListener('click', ()=> {
+    window.location.href = 'player-selection.html';
+});
+document.getElementById('be-dm').addEventListener('click', ()=> {
+    window.location.href = 'dm.html';
+});
+</script>
+</body>
+</html>
